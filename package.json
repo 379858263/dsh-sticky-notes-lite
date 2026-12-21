@@ -1,0 +1,63 @@
+{
+  "name": "dsh-sticky-notes-lite",
+  "version": "1.0.0",
+  "description": "A small, local-first sticky-note wall in the DeepSeek Harness left sidebar for capturing ideas with one line and Enter.",
+  "license": "MIT",
+  "author": "Ming (https://github.com/379858263)",
+  "homepage": "https://github.com/379858263/dsh-sticky-notes-lite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/379858263/dsh-sticky-notes-lite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/379858263/dsh-sticky-notes-lite/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "sticky-notes",
+    "notes",
+    "productivity"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "test": "node test/plugin.test.mjs"
+  },
+  "devDependencies": {
+    "react": "19.3.1",
+    "react-test-renderer": "19.3.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
